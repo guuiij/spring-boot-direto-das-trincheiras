@@ -2,8 +2,6 @@ spring:
   application:
     name: anime-service,
 
-
-
-  output:
-    ansi:
-      enabled: ALWAYS
+server:
+  servlet:
+    context-path: /
