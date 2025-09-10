@@ -7,13 +7,11 @@ import org.springframework.context.annotation.ComponentScan;
 import java.util.Arrays;
 
 @SpringBootApplication
-@ComponentScan(basePackages = {"outise.devdojo","academy.devdojo"})
 public class AnimeServiceApplication {
 
-	public static void main(String[] args) {
-		var applicationContext = SpringApplication.run(AnimeServiceApplication.class, args);
-        Arrays.stream(applicationContext.getBeanDefinitionNames().forEach(System.out::println));
+    public static void main(String[] args) {
+        SpringApplication.run(AnimeServiceApplication.class, args);
 
-	}
+    }
 
 }
