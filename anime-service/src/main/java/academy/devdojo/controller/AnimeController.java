@@ -1,9 +1,8 @@
 package academy.devdojo.controller;
 
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import academy.devdojo.domain.Anime;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -12,10 +11,21 @@ import java.util.List;
 public class AnimeController {
 
     @GetMapping()
-    public List<String> listAll(){
+    public List<Anime> filter(@RequestParam(required = false) String name) {
+        var animes = Anime.listAnimes();
+        if (name == null) return animes;
 
-        return  List.of("Ninja Kamui", "Kaijuu-8gou","Boku no Hero", "Bleach", "One Piece");
+        return animes.stream()
+                .filter(anime -> anime.getName().equalsIgnoreCase(name))
+                .toList();
     }
 
+    @GetMapping("{id}")
+    public Anime findById(@PathVariable Long id) {
+        return Anime.listAnimes()
+                .stream()
+                .filter(anime -> anime.getId().equals(id))
+                .findFirst().orElse(null);
+    }
 
 }
