@@ -5,7 +5,6 @@ import academy.devdojo.domain.Anime;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 @RestController()
@@ -31,8 +30,7 @@ public class AnimeController {
     }
 
     @PostMapping
-    public Anime save(@RequestBody Anime animeRequest) {                ;
-
+    public Anime save(@RequestBody Anime animeRequest) {
         if (animeRequest.getId() != null) {
             System.out.printf("ID ignorado...");
         }

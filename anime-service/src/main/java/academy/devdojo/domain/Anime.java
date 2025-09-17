@@ -13,13 +13,15 @@ import java.util.List;
 public class Anime {
     private Long id;
     private String name;
-    // Lista de anime que é mutável
     private static List<Anime> animes = new ArrayList<>();
+    // Lista de anime que é mutável
+
     static { // Inicializando lista
-        animes.add(new Anime(1L, "Attack on Titan"));
-        animes.add(new Anime(2L, "Kamui"));
-        animes.add(new Anime(3L, "Naruto"));
-        animes.add(new Anime(4L, "Kimetsu No Yaiba"));
+        var attack = new Anime(1L, "Attack on Titan");
+        var kamui = new Anime(2L, "Kamui");
+        var naruto = new Anime(3L, "Naruto");
+        var kimetsu = new Anime(4L, "Kimetsu No Yaiba");
+        animes.addAll(List.of(attack, kamui, naruto, kimetsu));
     }
 
     public static List<Anime> getAnimes() {
