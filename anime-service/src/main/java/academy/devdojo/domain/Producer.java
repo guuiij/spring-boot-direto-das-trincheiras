@@ -9,8 +9,6 @@ import java.util.List;
 @Getter
 @Setter
 @Builder
-@AllArgsConstructor
-@NoArgsConstructor
 public class Producer {
     private Long id;
     private String name;
